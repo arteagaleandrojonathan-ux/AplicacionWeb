@@ -27,12 +27,6 @@ VALUES
 (8, 'Valeria', 'Rojas', 'Capacitacion y prevencion ante cualquier emergencia.'),
 (9, 'Fernando', 'Salazar', 'Una respuesta rapida puede marcar la diferencia.');
 
-CREATE TABLE votos (
-    IdVoto int auto_increment primary key not null,
-    IdCandidato int not null,
-    Puntos int not null,
-    CONSTRAINT fk_idcandidato_votos FOREIGN KEY (IdCandidato) REFERENCES candidatos(IdCandidato)
-);
 
 create table personales (
 	IdPersonal int auto_increment primary key not null,
@@ -82,7 +76,7 @@ VALUES
 create table procesos (
 	IdProceso int auto_increment primary key not null,
     NombreProceso VARCHAR(100) NOT NULL,
-    Objetivo varchar(100) not null,
+    Objetivo varchar(500) not null,
     FechaInicio date not null,
     FechaFin date not null,
 	Estado varchar(10) not null check(Estado in('ACTIVO','INACTIVO'))  
@@ -136,3 +130,15 @@ create table propuestas (
     CONSTRAINT fk_iddetalleproceso_pro FOREIGN KEY (IdDetalleProceso) REFERENCES detalle_proceso(IdDetalleProceso)
 );
 
+CREATE TABLE votos (
+    IdVoto INT AUTO_INCREMENT PRIMARY KEY,
+    IdPersonal INT NOT NULL,
+    IdProceso INT NOT NULL,
+    IdCandidato INT NOT NULL,
+    Puntos INT NOT NULL DEFAULT 1,
+
+    UNIQUE (IdPersonal, IdProceso),
+
+    CONSTRAINT fk_voto_personal FOREIGN KEY (IdPersonal) REFERENCES personales(IdPersonal),
+    CONSTRAINT fk_voto_proceso_candidato FOREIGN KEY (IdProceso, IdCandidato) REFERENCES detalle_proceso(IdProceso, IdCandidato)
+);

@@ -6,6 +6,7 @@ const { Router } = require("express");
 const VotosCandidato = require("./candidatovotos.routes");
 const ProcesoCandidato = require("./procesocandidatos.routes");
 const Trabajadores = require("./trabajadores.routes");
+const Sufragio = require("./sufragio.routes");
 
 //Esto es solo uno para todas las rutas
 const router = Router()
@@ -14,6 +15,7 @@ const router = Router()
 router.use("/candidatovotos", VotosCandidato);
 router.use("/procesocandidatos", ProcesoCandidato);
 router.use("/trabajadores", Trabajadores);
+router.use("/sufragio", Sufragio);
 
 //Se exportan todas las rutas
 module.exports = router;
