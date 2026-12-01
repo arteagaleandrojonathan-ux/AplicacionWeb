@@ -349,7 +349,7 @@ async function registrarVoto(idProceso, boton) {
         await actualizarSufragio();
 
         // Permitir ingresar el DNI de otro trabajador.
-        setTigit meout(() => {
+        setTimeout(() => {
             cambiarTrabajador();
         }, 2000);
 
